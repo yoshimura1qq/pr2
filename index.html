@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Киноклуб «Кадр»</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #151615;
+            color: #eaeae3;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 24px 48px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #363835;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #d8e7a3;
+        }
+
+        header span:last-child {
+            color: #aeafa6;
+            font-size: 13px;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 56px;
+            align-items: start;
+            margin-top: 40px;
+        }
+
+        .intro {
+            padding-top: 22px;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(35px, 5vw, 52px);
+            line-height: 1.07;
+            letter-spacing: -2px;
+        }
+
+        .intro p {
+            max-width: 300px;
+            color: #aeafa6;
+            margin: 0;
+        }
+
+        .film-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #20211e;
+            height: 180px;
+            max-width: 320px;
+            margin-top: 36px;
+            border-top: 8px dashed #4b5040;
+            border-bottom: 8px dashed #4b5040;
+            color: #d8e7a3;
+            font-size: 56px;
+            font-weight: bold;
+            letter-spacing: -3px;
+        }
+
+        form {
+            background: #20211f;
+            border: 1px solid #363835;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        h2 {
+            margin: 0 0 22px;
+            font-size: 24px;
+            letter-spacing: -0.6px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            min-height: 45px;
+            padding: 10px 12px;
+            background: #171816;
+            border: 1px solid #494b43;
+            border-radius: 5px;
+            color: #f4f4ec;
+            font: inherit;
+        }
+
+        input::placeholder {
+            color: #85877e;
+        }
+
+        input:focus {
+            outline: 2px solid #d8e7a3;
+            outline-offset: 2px;
+        }
+
+        input.invalid {
+            border-color: #fc927f;
+        }
+
+        .hint, .error {
+            display: block;
+            font-size: 12px;
+            line-height: 1.45;
+            margin-top: 6px;
+        }
+
+        .hint {
+            color: #b1b3a9;
+        }
+
+        .error {
+            color: #ff9f8c;
+        }
+
+        .error:empty {
+            display: none;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 98px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 6px;
+            background: none;
+            border: none;
+            color: #d8e7a3;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .submit {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 4px;
+            padding: 12px 10px;
+            background: #d8e7a3;
+            border: none;
+            border-radius: 5px;
+            color: #171816;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit:hover {
+            background: #e5f3b5;
+        }
+
+        button:focus-visible {
+            outline: 2px solid #f4f4ec;
+            outline-offset: 3px;
+        }
+
+        .status {
+            display: none;
+            margin: 16px 0 0;
+            padding: 12px;
+            border: 1px solid #65734b;
+            border-radius: 5px;
+            background: #2b3324;
+            color: #d8e7a3;
+            font-size: 14px;
+        }
+
+        .status:not(:empty) {
+            display: block;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 22px 16px 32px;
+            }
+
+            main {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                margin-top: 22px;
+            }
+
+            .intro {
+                padding-top: 0;
+            }
+
+            h1 {
+                margin-bottom: 10px;
+            }
+
+            .film-strip {
+                display: none;
+            }
+
+            form {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <span class="logo">КАДР.</span>
+            <span>Киноклуб</span>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1>Кино для тех,<br>кто смотрит.</h1>
+                <p>Станьте участником киноклуба, чтобы обсуждать фильмы и открывать для себя новое кино.</p>
+                <div class="film-strip" aria-hidden="true">18+</div>
+            </section>
+
+            <!-- novalidate отключает встроенную HTML-валидацию. -->
+            <form id="registration" novalidate>
+                <h2>Регистрация</h2>
+
+                <div class="field">
+                    <label for="fullname">ФИО</label>
+                    <input type="text" id="fullname" name="fullname" autocomplete="name"
+                           placeholder="Иванов Иван Иванович" aria-describedby="fullname-hint fullname-error">
+                    <span class="hint" id="fullname-hint">Только буквы латиницы или кириллицы и пробелы.</span>
+                    <span class="error" id="fullname-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label for="login">Логин</label>
+                    <input type="text" id="login" name="login" autocomplete="username"
+                           placeholder="Ваш логин" aria-describedby="login-hint login-error">
+                    <span class="hint" id="login-hint">От 15 символов: строчная и заглавная латинские буквы, минимум 3 цифры и 1 спецсимвол.</span>
+                    <span class="error" id="login-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" name="email" autocomplete="email" inputmode="email"
+                           placeholder="name@example.com" aria-describedby="email-error">
+                    <span class="error" id="email-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label for="age">Возраст</label>
+                    <input type="text" id="age" name="age" inputmode="numeric"
+                           placeholder="18" aria-describedby="age-hint age-error">
+                    <span class="hint" id="age-hint">Для участников от 18 до 99 лет.</span>
+                    <span class="error" id="age-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password" autocomplete="new-password"
+                               placeholder="Ваш пароль" aria-describedby="password-hint password-error">
+                        <button type="button" class="toggle-password" id="togglePassword"
+                                aria-controls="password" aria-pressed="false">Показать</button>
+                    </div>
+                    <span class="hint" id="password-hint">От 15 символов: строчная и заглавная кириллические буквы, минимум 3 цифры и 1 спецсимвол.</span>
+                    <span class="error" id="password-error" aria-live="polite"></span>
+                </div>
+
+                <button class="submit" type="submit">Зарегистрироваться</button>
+                <p class="status" id="status" role="status"></p>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        const form = document.getElementById('registration');
+        const status = document.getElementById('status');
+
+        // Все пять полей проверяются регулярными выражениями JavaScript.
+        const rules = {
+            fullname: {
+                // Латиница, кириллица и пробелы между словами.
+                regex: /^[A-Za-zА-Яа-яЁё]+(?: +[A-Za-zА-Яа-яЁё]+)*$/,
+                message: 'Введите ФИО без цифр и специальных символов.'
+            },
+            login: {
+                // (?=.*[a-z]) и (?=.*[A-Z]) — буквы обоих регистров.
+                // (?=(?:\D*\d){3}) — минимум три цифры.
+                // Последняя группа разрешает только латиницу, цифры и ASCII-спецсимволы без пробелов.
+                regex: /^(?=.*[a-z])(?=.*[A-Z])(?=(?:\D*\d){3})(?=.*[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E])[!-~]{15,}$/,
+                message: 'Логин не соответствует указанным требованиям.'
+            },
+            email: {
+                // Имя почты, знак @, доменное имя и доменная зона.
+                regex: /^[A-Za-z0-9]+(?:[._%+-][A-Za-z0-9]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/,
+                message: 'Введите корректный email на латинице.'
+            },
+            age: {
+                // Только целое число в диапазоне 18–99.
+                regex: /^(1[89]|[2-9][0-9])$/,
+                message: 'Возраст должен быть целым числом от 18 до 99.'
+            },
+            password: {
+                // Те же требования, что у логина, но буквы только кириллические.
+                regex: /^(?=.*[а-яё])(?=.*[А-ЯЁ])(?=(?:\D*\d){3})(?=.*[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E])[А-Яа-яЁё0-9\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]{15,}$/,
+                message: 'Пароль не соответствует указанным требованиям.'
+            }
+        };
+
+        // Проверка отдельного поля и вывод текста ошибки.
+        function validateField(id) {
+            const input = document.getElementById(id);
+            const error = document.getElementById(id + '-error');
+            const rule = rules[id];
+            const valid = rule.regex.test(input.value);
+
+            error.textContent = valid ? '' : rule.message;
+            input.classList.toggle('invalid', !valid);
+            input.setAttribute('aria-invalid', String(!valid));
+
+            return valid;
+        }
+
+        // Проверка при выходе из заполненного поля и при исправлении ошибки.
+        for (const id in rules) {
+            const input = document.getElementById(id);
+
+            input.addEventListener('blur', function () {
+                if (input.value !== '') {
+                    validateField(id);
+                }
+            });
+
+            input.addEventListener('input', function () {
+                status.textContent = '';
+
+                if (input.classList.contains('invalid')) {
+                    validateField(id);
+                }
+            });
+        }
+
+        // При отправке проверяются все поля, в том числе пустые.
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            let firstInvalid = null;
+
+            for (const id in rules) {
+                if (!validateField(id) && firstInvalid === null) {
+                    firstInvalid = document.getElementById(id);
+                }
+            }
+
+            if (firstInvalid) {
+                status.textContent = '';
+                firstInvalid.focus();
+            } else {
+                // На GitHub Pages нет сервера регистрации: демонстрируем успешную проверку.
+                status.textContent = 'Данные успешно прошли проверку!';
+            }
+        });
+
+        // Кнопка показа и скрытия пароля.
+        const password = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', function () {
+            const show = password.type === 'password';
+            password.type = show ? 'text' : 'password';
+            togglePassword.textContent = show ? 'Скрыть' : 'Показать';
+            togglePassword.setAttribute('aria-pressed', String(show));
+        });
+    </script>
+</body>
+</html>
